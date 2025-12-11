@@ -6,6 +6,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public class PatientRequestDTO {
+  @NotBlank(groups = CreatePatientValidationGroup.class, message = "Id is required")
+  private String id;
 
   @NotBlank(message = "Name is required")
   @Size(max = 100, message = "Name cannot exceed 100 characters")
@@ -25,6 +27,13 @@ public class PatientRequestDTO {
       "Registered date is required")
   private String registeredDate;
 
+  public String getId() {
+    return id;
+  }
+
+  public void setId(String id) {
+    this.id = id;
+  }
   public @NotBlank(message = "Name is required") @Size(max = 100, message = "Name cannot exceed 100 characters") String getName() {
     return name;
   }
